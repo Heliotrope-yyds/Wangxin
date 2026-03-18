@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>王欣 · 简历与作品</title>
+  <style>
+    /* ===== 设计令牌 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-h: 210;
+      --primary-s: 80%;
+      --primary-l: 55%;
+      --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+      --primary-light: hsl(var(--primary-h), calc(var(--primary-s) - 10%), calc(var(--primary-l) + 15%));
+      --primary-soft: hsl(var(--primary-h), 40%, 92%);
+      --accent: hsl(30, 85%, 60%);
+      --accent-light: hsl(30, 80%, 92%);
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --surface-elevated: #ffffff;
+      --text-primary: #1e293b;
+      --text-secondary: #475569;
+      --text-tertiary: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+      --shadow-md: 0 10px 15px -6px rgba(0, 0, 0, 0.08), 0 4px 8px -4px rgba(0, 0, 0, 0.04);
+      --shadow-hover: 0 20px 25px -8px rgba(0, 0, 0, 0.1), 0 8px 12px -6px rgba(0, 0, 0, 0.05);
+      --transition: 0.2s ease;
+      --border-radius-card: 1.2rem;
+      --border-radius-pill: 2rem;
+    }
+
+    /* 深色模式 */
+    body.dark {
+      --primary: hsl(var(--primary-h), 75%, 60%);
+      --primary-light: hsl(var(--primary-h), 60%, 30%);
+      --primary-soft: #1e2f3f;
+      --accent: hsl(30, 85%, 65%);
+      --accent-light: #3f3323;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-elevated: #2d3a4f;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-tertiary: #94a3b8;
+      --border: #334155;
+      --shadow-sm: 0 4px 6px -2px rgba(0, 0, 0, 0.5);
+      --shadow-md: 0 10px 15px -6px rgba(0, 0, 0, 0.6);
+      --shadow-hover: 0 20px 25px -8px rgba(0, 0, 0, 0.7);
+    }
+
+    /* 平滑滚动 & 基础 */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 5rem;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      transition: background-color 0.3s, color 0.2s;
+      padding: 0;
+      margin: 0;
+    }
+
+    /* 减少动效 */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ===== 布局工具 ===== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* 导航栏 */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0.8rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      width: 2.4rem;
+      height: 2.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 1.3rem;
+      transition: var(--transition);
+      background: var(--surface);
+    }
+
+    .icon-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* 返回顶部 */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary);
+      color: white;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      opacity: 0.9;
+      transition: var(--transition);
+      z-index: 99;
+    }
+
+    .back-to-top:hover {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    /* 区块通用 */
+    .section {
+      padding: 5rem 0 2rem;
+      scroll-margin-top: 4rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -0.5rem;
+      left: 0;
+      width: 60%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 4px;
+    }
+
+    /* hero区 */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.5rem;
+      margin-top: 2rem;
+    }
+
+    .hero-content {
+      flex: 1 1 300px;
+    }
+
+    .hero-photo {
+      flex: 0 0 180px;
+    }
+
+    .photo-frame {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 4px solid var(--primary-light);
+      box-shadow: var(--shadow-md);
+      background: var(--surface-elevated);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1.2rem 0 1.2rem;
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 0.35rem 1rem;
+      border-radius: var(--border-radius-pill);
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--border);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.6rem 1.4rem;
+      border-radius: var(--border-radius-pill);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: hsl(var(--primary-h), var(--primary-s), 45%);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-elevated);
+      border-color: var(--text-tertiary);
+    }
+
+    /* 亮点卡片 */
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+
+    .highlight-card {
+      background: var(--surface);
+      border-radius: var(--border-radius-card);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .highlight-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    /* tabs组件 */
+    .tabs-container {
+      margin: 1.5rem 0 1rem;
+    }
+
+    .tab-list {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 0.5rem 1.2rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-radius: 2rem 2rem 0 0;
+      cursor: pointer;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-color: var(--border) var(--border) var(--bg);
+      border-bottom-color: transparent;
+    }
+
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .tab-panel {
+      display: none;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .tab-panel[aria-hidden="false"] {
+      display: block;
+    }
+
+    /* 卡片 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--border-radius-card);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .card-sub {
+      color: var(--text-tertiary);
+      font-size: 0.9rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .tech-badge {
+      background: var(--primary-soft);
+      border-radius: 16px;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.8rem;
+      display: inline-block;
+      margin: 0.2rem 0.2rem 0 0;
+    }
+
+    /* 技能矩阵 */
+    .skill-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+
+    .skill-cat h4 {
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .skill-name {
+      flex: 0 0 90px;
+      font-size: 0.9rem;
+    }
+
+    .skill-bar {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 4px;
+    }
+
+    /* 作品集网格 (新增) */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+    }
+
+    .portfolio-item {
+      border-radius: 1rem;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+
+    .portfolio-item:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* 打印样式 */
+    @media print {
+      .navbar, .back-to-top, .icon-btn, .tab-list, .btn-group, .footer-print-hide {
+        display: none !important;
+      }
+      body {
+        background: white;
+        color: black;
+      }
+      .section {
+        page-break-inside: avoid;
+        padding: 1rem 0;
+      }
+      a {
+        text-decoration: none;
+        color: black;
+      }
+      .badge, .card {
+        border: 1px solid #ccc;
+        box-shadow: none;
+      }
+      .portfolio-grid {
+        display: none;  /* 打印时隐藏作品集图片节省纸张 */
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 (固定) -->
+  <nav class="navbar">
+    <div style="font-weight: 600; font-size: 1.3rem; color: var(--primary);">王欣</div>
+    <div class="nav-links">
+      <a href="#hero">首页</a>
+      <a href="#experience-tabs">经历</a>
+      <a href="#project-tabs">项目</a>
+      <a href="#portfolio">作品</a>
+      <a href="#education">教育</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="深色/浅色切换">🌓</button>
+      <button class="icon-btn" id="printBtn" aria-label="打印简历">🖨️</button>
+    </div>
+  </nav>
+
+  <!-- 返回顶部按钮 -->
+  <button class="back-to-top" id="backToTop" aria-label="返回顶部">↑</button>
+
+  <!-- 主容器 -->
+  <main class="container">
+    <!-- hero 区块（含个人照片） -->
+    <section id="hero" class="section">
+      <div class="hero">
+        <div class="hero-content">
+          <h1 style="font-size: 2.8rem; font-weight: 700; line-height: 1.2;">王欣</h1>
+          <p style="font-size: 1.2rem; color: var(--text-secondary); margin: 0.5rem 0;">智能制造工程 · 校园多面手 · AI工具践行者</p>
+          <div class="hero-tags" id="heroTags"></div>
+          <div class="btn-group">
+            <button class="btn btn-primary" id="copyEmailBtn">📧 复制邮箱</button>
+            <a href="tel:19114640092" class="btn btn-outline">📞 19114640092</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <div class="photo-frame">
+            <!-- 本地照片 photo.jpg 同文件夹 -->
+            <img src="photo.jpg" alt="王欣个人照片" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22180%22%20height%3D%22180%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20fill%3D%22%23e2e8f0%22%2F%3E%3Ctext%20x%3D%2230%22%20y%3D%22100%22%20font-family%3D%22system-ui%22%20font-size%3D%2216%22%20fill%3D%22%23475569%22%3Ephoto.jpg%3C%2Ftext%3E%3C%2Fsvg%3E';">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 亮点成果区 (量化成绩) -->
+    <section class="section">
+      <h2 class="section-title">亮点成果</h2>
+      <div class="highlight-grid" id="highlightsGrid"></div>
+    </section>
+
+    <!-- 经历 Tabs 区块 -->
+    <section id="experience-tabs" class="section">
+      <h2 class="section-title">经历</h2>
+      <div class="tabs-container" id="expTabsContainer">
+        <!-- 由JS动态生成 tablist + panels -->
+      </div>
+    </section>
+
+    <!-- 项目 Tabs 区块 (卡片式) -->
+    <section id="project-tabs" class="section">
+      <h2 class="section-title">项目</h2>
+      <div class="tabs-container" id="projectTabsContainer">
+        <!-- 动态: 全部 / 机器人 / 自媒体 -->
+      </div>
+    </section>
+
+    <!-- 技能矩阵 -->
+    <section class="section">
+      <h2 class="section-title">技能矩阵</h2>
+      <div class="skill-matrix" id="skillMatrix"></div>
+    </section>
+
+    <!-- 教育与证书 -->
+    <section id="education" class="section">
+      <h2 class="section-title">教育与证书</h2>
+      <div id="eduCertContent"></div>
+    </section>
+
+    <!-- 新增：个人作品集图集 (多张图片：photo.jpg, xxx.jpg 等) -->
+    <section id="portfolio" class="section">
+      <h2 class="section-title">个人作品集</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 1rem;">以下图片均来自同文件夹：photo.jpg, xxx.jpg, demo1.jpg, demo2.jpg (请替换为实际文件)</p>
+      <div class="portfolio-grid" id="portfolioGrid"></div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer style="padding: 2rem 0 3rem; border-top: 1px solid var(--border); margin-top: 2rem; display: flex; justify-content: space-between; color: var(--text-tertiary);">
+      <span>© 2026 王欣 · 简历</span>
+      <span>最后更新 2026.03</span>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      // ---------- 简历数据对象 ----------
+      const resume = {
+        name: "王欣",
+        contact: { tel: "19114640092", email: "39309206803@qq.com" },
+        education: {
+          school: "江西软件职业技术大学",
+          major: "智能制造工程技术 本科",
+          duration: "2025.06 - 2029.07",
+          courses: "机械制图、工程制图、电工电子技术、C语言程序设计、高等数学等",
+          note: "多次参与校园活动组织，具备扎实的统筹协调、团队协作与活动执行能力"
+        },
+        // 技能关键词（用于hero徽章）
+        skillKeywords: ["智能制造基础", "机械制图", "C语言", "AI工具(Coze)", "活动策划", "团队协作"],
+        // 可量化亮点
+        highlights: [
+          { value: "200-300", label: "活动覆盖师生" },
+          { value: "95%", label: "活动满意度" },
+          { value: "30h+", label: "志愿时长" },
+          { value: "500+", label: "视频播放量" },
+          { value: "全国二等奖", label: "机器人仿真大赛" }
+        ],
+        // 经历 (用于经历Tabs)
+        experiences: [
+          { title: "院志愿者干事", org: "江西软件职业技术大学", duration: "2025.10 - 至今",
+            points: [
+              "策划'阳光心灵'五大板块活动，覆盖200-300师生，获院系好评",
+              "统筹现场执行、跨部门协调，保障零失误，志愿时长30小时",
+              "收集反馈，满意度95%，作为典型案例推广"
+            ] },
+          { title: "学生会创新研讨部成员", org: "江西软件职业技术大学", duration: "2025.10 - 至今",
+            points: [
+              "参与策划'创新思维挑战赛''科技文化节'，2项建议被采纳",
+              "负责现场组织、流程衔接，参与人数超预期",
+              "建立标准化执行文档，为后续节省20%时间成本"
+            ] }
+        ],
+        // 项目 (用于项目Tabs)
+        projects: [
+          { name: "第十八届先进机器人及仿真技术大赛", role: "核心成员", tech: ["家庭健康机器人", "性能优化", "报告撰写"], 
+            result: "全国二等奖 & 四川赛区一等奖", link: "#", desc: "独立负责优化报告，提出关键建议，团队协作推进" },
+          { name: "个人短视频自媒体账号运营", role: "独立运营", tech: ["选题策划", "剪辑", "AI工具(Coze)", "数据分析"],
+            result: "累计播放500+，环比增长30%，效率提升40%", link: "#", desc: "全流程运营，应用AI辅助脚本与后期" }
+        ],
+        // 技能矩阵 (分类进度条)
+        skillMatrix: [
+          { category: "专业基础", items: [ {name:"机械制图", level:75}, {name:"工程制图", level:70}, {name:"电工电子", level:65}, {name:"C语言", level:60} ] },
+          { category: "AI工具", items: [ {name:"Coze智能体", level:85}, {name:"AI总结工具", level:80} ] },
+          { category: "软技能", items: [ {name:"活动策划", level:90}, {name:"团队协作", level:92}, {name:"问题解决", level:88} ] }
+        ],
+        certificates: [
+          "第十八届先进机器人及仿真技术大赛 全国二等奖 (2025)",
+          "第十八届先进机器人及仿真技术大赛 四川赛区一等奖 (2025)",
+          "人工智能职业技能等级证书（高级/基础）(2025)",
+          "熟练使用 Coze智能体、AI总结工具等"
+        ],
+        // 作品集图片数组 (根据用户要求：photo.jpg, xxx.jpg, 以及其他示例)
+        portfolioImages: ["photo.jpg", "xxx.jpg", "demo1.jpg", "demo2.jpg", "project-shot.jpg"]
+      };
+
+      // ---------- 工具函数 ----------
+      function createElementFromHTML(html) {
+        const div = document.createElement('div');
+        div.innerHTML = html.trim();
+        return div.firstChild;
+      }
+
+      // 填充hero关键词徽章
+      const heroTags = document.getElementById('heroTags');
+      resume.skillKeywords.forEach(kw => {
+        const span = document.createElement('span');
+        span.className = 'badge';
+        span.textContent = kw;
+        heroTags.appendChild(span);
+      });
+
+      // 亮点网格
+      const highlightsGrid = document.getElementById('highlightsGrid');
+      resume.highlights.forEach(h => {
+        const card = document.createElement('div');
+        card.className = 'highlight-card';
+        card.innerHTML = `<div class="highlight-number">${h.value}</div><div>${h.label}</div>`;
+        highlightsGrid.appendChild(card);
+      });
+
+      // ---------- 经历 Tabs (2个tab) ----------
+      const expContainer = document.getElementById('expTabsContainer');
+      const expTabList = ['志愿者干事', '创新研讨部'];
+      function renderExpTabs() {
+        let html = `
+          <div class="tab-list" role="tablist" aria-label="经历切换">
+            ${expTabList.map((name, i) => `<button class="tab-btn" role="tab" id="exp-tab-${i}" aria-controls="exp-panel-${i}" aria-selected="${i===0}">${name}</button>`).join('')}
+          </div>
+          ${expTabList.map((_, i) => `
+            <div class="tab-panel" id="exp-panel-${i}" role="tabpanel" aria-labelledby="exp-tab-${i}" aria-hidden="${i!==0}">
+              ${i === 0 ? renderExpDetail(resume.experiences[0]) : renderExpDetail(resume.experiences[1])}
+            </div>`).join('')}
+        `;
+        expContainer.innerHTML = html;
+
+        // 事件绑定
+        const tabs = expContainer.querySelectorAll('[role="tab"]');
+        const panels = expContainer.querySelectorAll('[role="tabpanel"]');
+        tabs.forEach((tab, index) => {
+          tab.addEventListener('click', () => switchExpTab(index));
+          tab.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              const dir = e.key === 'ArrowRight' ? 1 : -1;
+              let newIndex = (index + dir + tabs.length) % tabs.length;
+              switchExpTab(newIndex);
+              tabs[newIndex].focus();
+            }
+          });
+        });
+        function switchExpTab(idx) {
+          tabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx));
+          panels.forEach((p, i) => p.setAttribute('aria-hidden', i !== idx));
+        }
+      }
+      function renderExpDetail(exp) {
+        return `
+          <div class="card" style="margin-top:0;">
+            <div class="card-title">${exp.title}</div>
+            <div class="card-sub">${exp.org} · ${exp.duration}</div>
+            <ul style="padding-left:1.2rem; color: var(--text-secondary);">
+              ${exp.points.map(p => `<li style="margin-bottom:0.3rem;">${p}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      // ---------- 项目 Tabs (全部 / 机器人 / 自媒体) ----------
+      const projContainer = document.getElementById('projectTabsContainer');
+      function renderProjectTabs() {
+        const proj = resume.projects;
+        let html = `
+          <div class="tab-list" role="tablist" aria-label="项目切换">
+            <button class="tab-btn" role="tab" id="proj-tab-0" aria-controls="proj-panel-0" aria-selected="true">全部</button>
+            <button class="tab-btn" role="tab" id="proj-tab-1" aria-controls="proj-panel-1" aria-selected="false">机器人竞赛</button>
+            <button class="tab-btn" role="tab" id="proj-tab-2" aria-controls="proj-panel-2" aria-selected="false">短视频运营</button>
+          </div>
+          <div class="tab-panel" id="proj-panel-0" role="tabpanel" aria-labelledby="proj-tab-0" aria-hidden="false">
+            <div class="card-grid">${proj.map(p => renderProjectCard(p)).join('')}</div>
+          </div>
+          <div class="tab-panel" id="proj-panel-1" role="tabpanel" aria-labelledby="proj-tab-1" aria-hidden="true">
+            <div class="card-grid">${renderProjectCard(proj[0])}</div>
+          </div>
+          <div class="tab-panel" id="proj-panel-2" role="tabpanel" aria-labelledby="proj-tab-2" aria-hidden="true">
+            <div class="card-grid">${renderProjectCard(proj[1])}</div>
+          </div>
+        `;
+        projContainer.innerHTML = html;
+
+        const tabs = projContainer.querySelectorAll('[role="tab"]');
+        const panels = projContainer.querySelectorAll('[role="tabpanel"]');
+        tabs.forEach((tab, idx) => {
+          tab.addEventListener('click', () => switchProjTab(idx));
+          tab.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+              e.preventDefault();
+              let newIndex = (idx + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+              switchProjTab(newIndex);
+              tabs[newIndex].focus();
+            }
+          });
+        });
+        function switchProjTab(idx) {
+          tabs.forEach((t, i) => t.setAttribute('aria-selected', i === idx));
+          panels.forEach((p, i) => p.setAttribute('aria-hidden', i !== idx));
+        }
+      }
+      function renderProjectCard(p) {
+        return `
+          <div class="card">
+            <div class="card-title">${p.name}</div>
+            <div class="card-sub">${p.role}</div>
+            <div style="margin:0.8rem 0;">${p.desc}</div>
+            <div>${p.tech.map(t => `<span class="tech-badge">${t}</span>`).join('')}</div>
+            <div style="margin-top:1rem; font-weight:500; color: var(--accent);">🏆 ${p.result}</div>
+            <div style="margin-top:0.5rem;"><a href="${p.link}" style="color: var(--primary);" target="_blank">查看链接 →</a></div>
+          </div>
+        `;
+      }
+
+      // 技能矩阵
+      const skillMatrixDiv = document.getElementById('skillMatrix');
+      resume.skillMatrix.forEach(cat => {
+        const catDiv = document.createElement('div');
+        catDiv.className = 'skill-cat';
+        catDiv.innerHTML = `<h4>${cat.category}</h4>`;
+        cat.items.forEach(skill => {
+          const item = document.createElement('div');
+          item.className = 'skill-item';
+          item.innerHTML = `
+            <span class="skill-name">${skill.name}</span>
+            <div class="skill-bar"><div class="skill-fill" style="width:${skill.level}%;"></div></div>
+          `;
+          catDiv.appendChild(item);
+        });
+        skillMatrixDiv.appendChild(catDiv);
+      });
+
+      // 教育与证书
+      const eduDiv = document.getElementById('eduCertContent');
+      eduDiv.innerHTML = `
+        <div style="background: var(--surface); border-radius: var(--border-radius-card); padding: 1.8rem; border:1px solid var(--border);">
+          <p><strong>🎓 ${resume.education.school}</strong> · ${resume.education.major} · ${resume.education.duration}</p>
+          <p style="color: var(--text-secondary); margin:0.5rem 0;">${resume.education.courses}</p>
+          <p style="color: var(--text-secondary);">${resume.education.note}</p>
+          <hr style="border-color: var(--border); margin:1.2rem 0;">
+          <p><strong>📜 证书与获奖</strong></p>
+          <ul style="color: var(--text-secondary); columns:1; list-style: none; padding-left:0;">
+            ${resume.certificates.map(c => `<li style="margin-bottom:0.5rem;">🏅 ${c}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+
+      // 作品集网格 (根据portfolioImages数组生成)
+      const portfolioGrid = document.getElementById('portfolioGrid');
+      resume.portfolioImages.forEach((src, index) => {
+        const item = document.createElement('div');
+        item.className = 'portfolio-item';
+        // 每个图片添加加载失败的占位图
+        item.innerHTML = `<img src="${src}" alt="作品${index+1}" onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22200%22%20height%3D%22200%22%20viewBox%3D%220%200%20200%20200%22%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22%23cbd5e1%22%2F%3E%3Ctext%20x%3D%2220%22%20y%3D%22110%22%20font-family%3D%22system-ui%22%20font-size%3D%2216%22%20fill%3D%22%23334155%22%3E${src}%3C%2Ftext%3E%3C%2Fsvg%3E';">`;
+        portfolioGrid.appendChild(item);
+      });
+
+      // 邮箱复制 (防爬)
+      document.getElementById('copyEmailBtn').addEventListener('click', () => {
+        const email = (() => {
+          const parts = ['39309206803', '@', 'qq.com'];
+          return parts.join('');
+        })();
+        navigator.clipboard.writeText(email).then(() => alert('邮箱已复制')).catch(() => alert('手动复制: 39309206803@qq.com'));
+      });
+
+      // 深色模式切换
+      const themeBtn = document.getElementById('themeToggle');
+      themeBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        themeBtn.textContent = document.body.classList.contains('dark') ? '☀️' : '🌓';
+      });
+
+      // 打印
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      // 返回顶部
+      const backBtn = document.getElementById('backToTop');
+      backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // 执行渲染tabs
+      renderExpTabs();
+      renderProjectTabs();
+
+      // 平滑滚动兼容锚点 (导航已默认)
+    })();
+  </script>
+</body>
+</html>
